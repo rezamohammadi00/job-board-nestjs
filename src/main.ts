@@ -1,5 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe, VersioningType } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { Env } from './config/env.schema.js';
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
@@ -26,6 +28,7 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(process.env.PORT ?? 3000);
+  const PORT = app.get(ConfigService<Env, true>).get('PORT', { infer: true });
+  await app.listen(PORT);
 }
 await bootstrap();
