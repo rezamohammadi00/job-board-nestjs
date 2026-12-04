@@ -6,7 +6,7 @@ export const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production']),
   PORT: z.coerce.number(),
   //DB
-  DB_URL: z.string().min(1),
+  DATABASE_URL: z.string().min(1),
   //JWT
   //   JWT_SECRET: z.string().min(32),
   //   JWT_TTL: z.string().min(1),

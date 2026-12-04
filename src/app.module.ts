@@ -18,7 +18,7 @@ import { JobsModule } from './modules/jobs/jobs.module.js';
       inject: [ConfigService],
       useFactory: (config: ConfigService<Env, true>) => ({
         type: 'postgres',
-        url: config.get('DB_URL', { infer: true }),
+        url: config.get('DATABASE_URL', { infer: true }),
         synchronize: config.get('NODE_ENV', { infer: true }) !== 'production',
         autoLoadEntities: true,
         //✉️: logging: false,
