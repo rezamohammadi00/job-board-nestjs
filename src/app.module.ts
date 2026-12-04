@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { envSchema } from './config/env.schema.js';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Env, envSchema } from './config/env.schema.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { JobsModule } from './modules/jobs/jobs.module.js';
@@ -8,9 +9,20 @@ import { JobsModule } from './modules/jobs/jobs.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({
-      // envFilePath: process.env.ENV_FILE || '.env',
       isGlobal: true,
       validationSchema: envSchema,
+      //✉️: envFilePath: process.env.ENV_FILE || '.env',
+    }),
+    //✉️: pnpm add @nestjs/typeorm typeorm pg
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService<Env, true>) => ({
+        type: 'postgres',
+        url: config.get('DB_URL', { infer: true }),
+        synchronize: config.get('NODE_ENV', { infer: true }) !== 'production',
+        autoLoadEntities: true,
+        //✉️: logging: false,
+      }),
     }),
     JobsModule,
   ],

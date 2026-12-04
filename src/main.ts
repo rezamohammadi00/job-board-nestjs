@@ -16,7 +16,8 @@ async function bootstrap() {
     defaultVersion: '1',
   });
 
-  //ValidationPipe(pnpm add class-validator class-transformer)
+  //ValidationPipe
+  //✉️: pnpm add class-validator class-transformer
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
