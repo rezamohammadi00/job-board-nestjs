@@ -43,4 +43,11 @@ export class JobsService {
       throw new NotFoundException();
     }
   }
+
+  async replace(id: string, dto: CreateJobDto) {
+    const exists = await this.jobsRepository.existsBy({ id });
+    if (!exists) throw new NotFoundException();
+
+    return this.jobsRepository.save({ id, ...dto });
+  }
 }
