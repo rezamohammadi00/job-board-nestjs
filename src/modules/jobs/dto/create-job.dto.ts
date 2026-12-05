@@ -6,7 +6,7 @@ export class CreateJobDto {
   title: string;
 
   @IsString()
-  desc: string;
+  description: string;
 
   @IsString()
   @IsNotEmpty()

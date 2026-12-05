@@ -44,7 +44,7 @@ export class JobsService {
     }
   }
 
-  async replace(id: string, dto: CreateJobDto) {
+  async replace(id: string, dto: CreateJobDto): Promise<Job> {
     const exists = await this.jobsRepository.existsBy({ id });
     if (!exists) throw new NotFoundException();
 

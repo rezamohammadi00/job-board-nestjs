@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Env } from './config/env.schema.js';
+import { swaggerConfig } from './config/swagger.js';
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
@@ -28,6 +29,9 @@ async function bootstrap() {
       },
     }),
   );
+
+  //Swagger
+  swaggerConfig(app);
 
   const PORT = app.get(ConfigService<Env, true>).get('PORT', { infer: true });
   await app.listen(PORT);
