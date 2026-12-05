@@ -7,6 +7,8 @@ import {
   Param,
   Delete,
   ParseUUIDPipe,
+  HttpCode,
+  HttpStatus,
 } from '@nestjs/common';
 import { JobsService } from './jobs.service.js';
 import { CreateJobDto } from './dto/create-job.dto.js';
@@ -40,7 +42,17 @@ export class JobsController {
   }
 
   @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.jobsService.remove(id);
   }
+
+  //✉️:
+  // @Put(':id')
+  // update(
+  //   @Param('id', ParseUUIDPipe) id: string,
+  //   @Body() createJobDto: CreateJobDto, // full DTO, not UpdateJobDto
+  // ) {
+  //   return this.jobsService.replace(id, createJobDto);
+  // }
 }

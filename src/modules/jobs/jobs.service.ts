@@ -18,13 +18,9 @@ export class JobsService {
   }
 
   findAll() {
-    return this.jobsRepository.find({
-      where: true
-        ? {
-            title: 'title',
-          }
-        : {},
-    });
+    return this.jobsRepository.find(
+      //✉️: { where: true ? { title: 'title'} : {} }
+    );
   }
 
   async findOne(id: string) {
@@ -35,11 +31,16 @@ export class JobsService {
     return job;
   }
 
-  update(id: string, updateJobDto: UpdateJobDto) {
-    return `This action updates a #${id} job`;
+  async update(id: string, updateJobDto: UpdateJobDto) {
+    const job = await this.jobsRepository.preload({ id, ...updateJobDto });
+    if (!job) throw new NotFoundException();
+    return this.jobsRepository.save(job);
   }
 
-  remove(id: string) {
-    return `This action removes a #${id} job`;
+  async remove(id: string) {
+    const { affected } = await this.jobsRepository.delete(id);
+    if (!affected) {
+      throw new NotFoundException();
+    }
   }
 }
