@@ -3,10 +3,14 @@ import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Env } from './config/env.schema.js';
 import { swaggerConfig } from './config/swagger.js';
+import { loggerMiddleware } from './common/middleware/logger.middleware.js';
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  //Request logger
+  app.use(loggerMiddleware);
 
   //Set global prefix for the API
   app.setGlobalPrefix('api');
