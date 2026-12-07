@@ -10,6 +10,7 @@ import {
   HttpCode,
   HttpStatus,
   Put,
+  Version,
 } from '@nestjs/common';
 import { JobsService } from './jobs.service.js';
 import { CreateJobDto } from './dto/create-job.dto.js';
@@ -24,9 +25,16 @@ export class JobsController {
     return this.jobsService.create(createJobDto);
   }
 
+  @Version('2')
   @Get()
   findAll() {
     return this.jobsService.findAll();
+  }
+
+  @Get()
+  findAllV2() {
+    // return this.jobsService.findAll();
+    return 'v2 response';
   }
 
   @Get(':id')

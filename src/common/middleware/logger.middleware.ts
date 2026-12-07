@@ -10,6 +10,7 @@ export const loggerMiddleware = (
 ) => {
   const start = Date.now();
 
+  //✉️: the finish event comes from the underlying Node.js http.
   res.on('finish', () => {
     const ms = Date.now() - start;
     logger.log(

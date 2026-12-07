@@ -15,6 +15,7 @@ async function bootstrap() {
   //Set global prefix for the API
   app.setGlobalPrefix('api');
 
+  //✉️: NestJS has built-in versioning support. URI versioning is one of the types it supports.
   //Enable versioning for the API
   app.enableVersioning({
     type: VersioningType.URI,
