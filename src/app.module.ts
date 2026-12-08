@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { LoggerModule } from 'nestjs-pino';
 import { Env, envSchema } from './config/env.schema.js';
+import { buildPinoConfig } from './config/pino.config.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { JobsModule } from './modules/jobs/jobs.module.js';
@@ -12,6 +14,11 @@ import { JobsModule } from './modules/jobs/jobs.module.js';
       isGlobal: true,
       validationSchema: envSchema,
       //✉️: envFilePath: process.env.ENV_FILE || '.env',
+    }),
+    LoggerModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: buildPinoConfig,
     }),
     //✉️: pnpm add @nestjs/typeorm typeorm pg
     TypeOrmModule.forRootAsync({

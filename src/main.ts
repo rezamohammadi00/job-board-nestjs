@@ -1,16 +1,18 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { Logger } from 'nestjs-pino'; //✉️: pnpm add nestjs-pino pino-http
 import { Env } from './config/env.schema.js';
-import { swaggerConfig } from './config/swagger.js';
-import { loggerMiddleware } from './common/middleware/logger.middleware.js';
+import { swaggerConfig } from './config/swagger.config.js';
+// import { loggerMiddleware } from './common/middleware/logger.middleware.js';
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { bufferLogs: true });
 
   //Request logger
-  app.use(loggerMiddleware);
+  // app.use(loggerMiddleware);
+  app.useLogger(app.get(Logger));
 
   //Set global prefix for the API
   app.setGlobalPrefix('api');

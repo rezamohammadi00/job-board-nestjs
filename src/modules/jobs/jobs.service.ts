@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Job } from './entities/job.entity.js';
@@ -12,7 +12,13 @@ export class JobsService {
     private readonly jobsRepository: Repository<Job>,
   ) {}
 
+  private readonly logger = new Logger(JobsService.name);
+
   create(createJobDto: CreateJobDto) {
+    //✉️: Object first, message second.
+    //✉️: Pass errors as { err }
+    this.logger.log({ ...createJobDto, err: {} }, 'a job is creating...');
+
     const job = this.jobsRepository.create(createJobDto);
     return this.jobsRepository.save(job);
   }
