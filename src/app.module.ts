@@ -13,7 +13,7 @@ import { JobsModule } from './modules/jobs/jobs.module.js';
     ConfigModule.forRoot({
       isGlobal: true,
       validationSchema: envSchema,
-      //✉️: envFilePath: process.env.ENV_FILE || '.env',
+      envFilePath: process.env.ENV_FILE || '.env',
     }),
     LoggerModule.forRootAsync({
       imports: [ConfigModule],
