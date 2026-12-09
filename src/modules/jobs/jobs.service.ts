@@ -17,7 +17,15 @@ export class JobsService {
   create(createJobDto: CreateJobDto) {
     //✉️: Object first, message second.
     //✉️: Pass errors as { err }
-    this.logger.log({ ...createJobDto, err: {} }, 'a job is creating...');
+    //✉️:https://deepwiki.com/iamolegga/nestjs-pino/3.6-log-levels#logger-methods   -> log,error,...
+    this.logger.log(
+      {
+        //  ...
+        //  err: error
+        //  ...
+      },
+      'a job is creating...',
+    );
 
     const job = this.jobsRepository.create(createJobDto);
     return this.jobsRepository.save(job);

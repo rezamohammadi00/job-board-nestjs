@@ -7,7 +7,11 @@ export const buildPinoConfig = (config: ConfigService<Env, true>): Params => {
 
   return {
     pinoHttp: {
-      redact: ['req.headers.authorization', 'req.headers.cookie'],
+      redact: [
+        'req.headers.authorization',
+        'req.headers.cookie', //✉️: covers cookies the client sends.
+        'res.headers["set-cookie"]', //✉️: covers cookies your server sets.
+      ],
       level: isProd ? 'info' : 'debug',
       transport: isProd
         ? undefined
@@ -19,6 +23,13 @@ export const buildPinoConfig = (config: ConfigService<Env, true>): Params => {
       serializers: {
         req: (req) => ({ id: req.id, method: req.method, url: req.url }),
         res: (res) => ({ statusCode: res.statusCode }),
+      },
+      genReqId: (req, res) => {
+        //✉️: Return custom request ID from headers or generate new UUID
+        const id =
+          req.headers['x-request-id']?.toString() || crypto.randomUUID();
+        res.setHeader('X-Request-Id', id);
+        return id;
       },
     },
   };

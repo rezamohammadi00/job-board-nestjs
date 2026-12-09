@@ -1,5 +1,9 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe, VersioningType } from '@nestjs/common';
+import {
+  ValidationPipe,
+  VersioningType,
+  Logger as NestLogger,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Logger } from 'nestjs-pino'; //✉️: pnpm add nestjs-pino pino-http
 import { Env } from './config/env.schema.js';
@@ -42,5 +46,6 @@ async function bootstrap() {
 
   const PORT = app.get(ConfigService<Env, true>).get('PORT', { infer: true });
   await app.listen(PORT);
+  new NestLogger('Bootstrap').log(`Server running at http://localhost:${PORT}`);
 }
 await bootstrap();
