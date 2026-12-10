@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+} from 'typeorm';
+import { JobType } from '../types/job-type.enum.js';
 
 @Entity('jobs')
 export class Job {
@@ -10,8 +16,21 @@ export class Job {
   title: string;
 
   @Column()
-  description: string;
+  company: string;
 
   @Column()
-  company: string;
+  location: string;
+
+  @Column({ type: 'enum', enum: JobType })
+  type: JobType;
+
+  @Column({ type: 'decimal', precision: 10, scale: 2 })
+  salary: number;
+
+  @Column()
+  description: string;
+
+  @CreateDateColumn()
+  createdAt: Date;
+  // userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
 }
