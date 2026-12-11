@@ -7,6 +7,8 @@ import { buildPinoConfig } from './config/pino.config.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { JobsModule } from './modules/jobs/jobs.module.js';
+import { UsersModule } from './modules/users/users.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 
 @Module({
   imports: [
@@ -32,6 +34,8 @@ import { JobsModule } from './modules/jobs/jobs.module.js';
       }),
     }),
     JobsModule,
+    UsersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -8,6 +8,8 @@ export const envSchema = z.object({
   //DB
   DATABASE_URL: z.string().min(1),
   //JWT
-  //   JWT_SECRET: z.string().min(32),
-  //   JWT_TTL: z.string().min(1),
+  JWT_ACCESS_TOKEN_SECRET: z.string().min(1),
+  JWT_ACCESS_TOKEN_EXPIRES: z.string().min(1),
+  JWT_REFRESH_TOKEN_SECRET: z.string().min(1),
+  JWT_REFRESH_TOKEN_EXPIRES: z.string().min(1),
 });
