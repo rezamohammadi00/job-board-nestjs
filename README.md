@@ -24,8 +24,15 @@ cp .env.example .env
 Example `.env`:
 
 ```env
-DATABASE_URL=postgresql://job_board:job_board_dev@localhost:5432/developer_job_board
 PORT=3000
+NODE_ENV=development
+# DB
+DATABASE_URL=postgresql://job_board:job_board_dev@localhost:5432/developer_job_board
+#JWT
+JWT_ACCESS_TOKEN_SECRET=change-me-access
+JWT_ACCESS_TOKEN_EXPIRES=15m
+JWT_REFRESH_TOKEN_SECRET=change-me-refresh
+JWT_REFRESH_TOKEN_EXPIRES=7d
 ```
 
 **3. Start the database**
