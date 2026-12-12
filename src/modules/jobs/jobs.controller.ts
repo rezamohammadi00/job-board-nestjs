@@ -15,6 +15,7 @@ import {
 import { JobsService } from './jobs.service.js';
 import { CreateJobDto } from './dto/create-job.dto.js';
 import { UpdateJobDto } from './dto/update-job.dto.js';
+import { Public } from '../../common/decorator/public.decorator.js';
 
 @Controller('jobs')
 export class JobsController {
@@ -26,18 +27,21 @@ export class JobsController {
   }
 
   @Version('2')
+  @Public()
   @Get()
   findAll() {
     return this.jobsService.findAll();
   }
 
   @Get()
+  @Public()
   findAllV2() {
     // return this.jobsService.findAll();
     return 'v2 response';
   }
 
   @Get(':id')
+  @Public()
   findOne(@Param('id', ParseUUIDPipe) id: string) {
     return this.jobsService.findOne(id);
   }

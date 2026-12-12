@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 import { Exclude } from 'class-transformer';
-import { Role } from '../../../config/constants.js';
+import { Role } from '../../../common/type/role.type.js';
 
 @Entity('users')
 export class User {

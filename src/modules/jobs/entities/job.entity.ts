@@ -24,8 +24,10 @@ export class Job {
   @Column({ type: 'enum', enum: JobType })
   type: JobType;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2 })
+  @Column()
   salary: number;
+  // @Column({ type: 'decimal', precision: 10, scale: 2 })
+  // ---
 
   @Column()
   description: string;
