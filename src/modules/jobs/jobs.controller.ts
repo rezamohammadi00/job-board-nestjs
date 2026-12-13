@@ -12,18 +12,20 @@ import {
   Put,
   Version,
 } from '@nestjs/common';
+import { Public } from '../../common/decorator/public.decorator.js';
+import { CurrentUser } from '../../common/decorator/current-user.decorator.js';
+import type { JwtPayload } from '../../common/type/jwt-payload.type.js';
 import { JobsService } from './jobs.service.js';
 import { CreateJobDto } from './dto/create-job.dto.js';
 import { UpdateJobDto } from './dto/update-job.dto.js';
-import { Public } from '../../common/decorator/public.decorator.js';
 
 @Controller('jobs')
 export class JobsController {
   constructor(private readonly jobsService: JobsService) {}
 
   @Post()
-  create(@Body() createJobDto: CreateJobDto) {
-    return this.jobsService.create(createJobDto);
+  create(@Body() createJobDto: CreateJobDto, @CurrentUser() user: JwtPayload) {
+    return this.jobsService.create(user.sub, createJobDto);
   }
 
   @Version('2')

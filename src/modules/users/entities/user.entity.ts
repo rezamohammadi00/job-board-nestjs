@@ -1,6 +1,7 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 import { Exclude } from 'class-transformer';
 import { Role } from '../../../common/type/role.type.js';
+import { Job } from '../../jobs/entities/job.entity.js';
 
 @Entity('users')
 export class User {
@@ -22,6 +23,9 @@ export class User {
   // 2. Hidden during serialization even if it gets selected/loaded
   @Exclude({ toPlainOnly: true }) // Hides it ONLY when converting class -> plain (HTTP response)
   passwordHash: string;
+
+  @OneToMany(() => Job, (job) => job.user)
+  jobs: Job[];
 }
 
 //when the passwordHash is showing?

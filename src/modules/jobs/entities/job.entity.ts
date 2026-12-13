@@ -3,7 +3,9 @@ import {
   PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
+  ManyToOne,
 } from 'typeorm';
+import { User } from '../../users/entities/user.entity.js';
 import { JobType } from '../types/job-type.enum.js';
 
 @Entity('jobs')
@@ -34,5 +36,10 @@ export class Job {
 
   @CreateDateColumn()
   createdAt: Date;
-  // userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+
+  @ManyToOne(() => User, (user) => user.jobs, {
+    onDelete: 'CASCADE', //✉️: "RESTRICT"	(Default) Prevents deleting the User if related Photo records exist.
+    nullable: false, //✉️: true	(Default)
+  })
+  user: User;
 }

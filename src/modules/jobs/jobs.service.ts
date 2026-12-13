@@ -14,7 +14,7 @@ export class JobsService {
 
   private readonly logger = new Logger(JobsService.name);
 
-  create(createJobDto: CreateJobDto) {
+  create(userId: string, createJobDto: CreateJobDto) {
     //✉️: Object first, message second.
     //✉️: Pass errors as { err }
     //✉️:https://deepwiki.com/iamolegga/nestjs-pino/3.6-log-levels#logger-methods   -> log,error,...
@@ -27,7 +27,10 @@ export class JobsService {
       'a job is creating...',
     );
 
-    const job = this.jobsRepository.create(createJobDto);
+    const job = this.jobsRepository.create({
+      ...createJobDto,
+      user: { id: userId },
+    });
     return this.jobsRepository.save(job);
   }
 
@@ -38,7 +41,11 @@ export class JobsService {
   }
 
   async findOne(id: string) {
-    const job = await this.jobsRepository.findOneBy({ id });
+    const job = await this.jobsRepository.findOne({
+      where: { id },
+      relations: { user: true },
+    });
+
     if (!job) {
       throw new NotFoundException();
     }

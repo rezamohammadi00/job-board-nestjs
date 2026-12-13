@@ -3,6 +3,7 @@ import {
   IsEnum,
   IsNumber,
   IsString,
+  Min,
 } from 'class-validator';
 import { JobType } from '../types/job-type.enum.js';
 
@@ -20,6 +21,7 @@ export class CreateJobDto {
   type: JobType;
 
   @IsNumber()
+  @Min(0)
   salary: number;
   // @IsNumber({ maxDecimalPlaces: 2 })
   // @IsPositive()
