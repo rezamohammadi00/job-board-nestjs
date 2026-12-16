@@ -37,9 +37,17 @@ export class Job {
   @CreateDateColumn()
   createdAt: Date;
 
+  @Column()
+  userId: string;
+  //✉️: if @ManyToOne(() => User, (user) => user.jobs, {...,nullable: true,...}):
+  // @Column({ nullable: true })
+  // userId: string | null;
+
   @ManyToOne(() => User, (user) => user.jobs, {
     onDelete: 'CASCADE', //✉️: "RESTRICT"	(Default) Prevents deleting the User if related Photo records exist.
     nullable: false, //✉️: true	(Default)
   })
   user: User;
+  //✉️: if @ManyToOne(() => User, (user) => user.jobs, {...,nullable: true,...}):
+  // user: User | null;
 }

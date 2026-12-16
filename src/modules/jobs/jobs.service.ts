@@ -29,8 +29,9 @@ export class JobsService {
 
     const job = this.jobsRepository.create({
       ...createJobDto,
-      user: { id: userId },
+      userId,
     });
+
     return this.jobsRepository.save(job);
   }
 
@@ -49,6 +50,7 @@ export class JobsService {
     if (!job) {
       throw new NotFoundException();
     }
+
     return job;
   }
 
