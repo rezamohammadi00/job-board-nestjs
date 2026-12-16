@@ -41,7 +41,7 @@ export class Job {
   userId: string;
   //✉️: if @ManyToOne(() => User, (user) => user.jobs, {...,nullable: true,...}):
   // @Column({ nullable: true })
-  // userId: string | null;
+  // userId: string | null; ⚠️:check at the db type of userId be right in this case uuid.
 
   @ManyToOne(() => User, (user) => user.jobs, {
     onDelete: 'CASCADE', //✉️: "RESTRICT"	(Default) Prevents deleting the User if related Photo records exist.
