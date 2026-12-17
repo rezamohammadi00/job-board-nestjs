@@ -1,7 +1,8 @@
-import { NestFactory } from '@nestjs/core';
+import { NestFactory, Reflector } from '@nestjs/core';
 import {
   ValidationPipe,
   VersioningType,
+  ClassSerializerInterceptor,
   Logger as NestLogger,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -40,6 +41,9 @@ async function bootstrap() {
       },
     }),
   );
+
+  //✉️: Automatically strip @Exclude() fields (e.g., passwordHash) from all response objects
+  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
 
   //Swagger
   swaggerConfig(app);
