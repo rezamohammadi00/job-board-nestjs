@@ -28,17 +28,16 @@ export class JobsController {
     return this.jobsService.create(user.sub, createJobDto);
   }
 
-  @Version('2')
-  @Public()
   @Get()
+  @Public()
   findAll() {
     return this.jobsService.findAll();
   }
 
+  @Version('2')
   @Get()
   @Public()
   findAllV2() {
-    // return this.jobsService.findAll();
     return 'v2 response';
   }
 
