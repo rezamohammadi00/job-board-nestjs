@@ -9,6 +9,7 @@ import { AppService } from './app.service.js';
 import { JobsModule } from './modules/jobs/jobs.module.js';
 import { UsersModule } from './modules/users/users.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { TagsModule } from './modules/tags/tags.module.js';
 
 @Module({
   imports: [
@@ -33,9 +34,10 @@ import { AuthModule } from './modules/auth/auth.module.js';
         //✉️: logging: false,
       }),
     }),
-    JobsModule,
-    UsersModule,
     AuthModule,
+    UsersModule,
+    JobsModule,
+    TagsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
