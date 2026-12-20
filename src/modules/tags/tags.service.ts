@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Tag } from './entities/tag.entity.js';
@@ -10,13 +10,7 @@ export class TagsService {
     private readonly tagsRepository: Repository<Tag>,
   ) {}
 
-  findAll() {
+  findAll(): Promise<Tag[]> {
     return this.tagsRepository.find();
-  }
-
-  async findOne(id: string) {
-    const tag = await this.tagsRepository.findOneBy({ id });
-    if (!tag) throw new NotFoundException();
-    return tag;
   }
 }
