@@ -5,9 +5,6 @@ export class Tag {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column()
-  name: string;
-
   @Column({ unique: true })
-  slug: string;
+  name: string;
 }
