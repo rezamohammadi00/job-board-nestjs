@@ -9,20 +9,20 @@ import { JobType } from '../types/job-type.enum.js';
 
 export class CreateJobDto {
   @IsString()
-  title: string;
+  readonly title: string;
 
   @IsString()
-  company: string;
+  readonly company: string;
 
   @IsString()
-  location: string;
+  readonly location: string;
 
   @IsEnum(JobType)
-  type: JobType;
+  readonly type: JobType;
 
   @IsNumber()
   @Min(0)
-  salary: number;
+  readonly salary: number;
   // @IsNumber({ maxDecimalPlaces: 2 })
   // @IsPositive()
   // @Max(99999999.99)
@@ -30,5 +30,5 @@ export class CreateJobDto {
   // ---
 
   @IsString()
-  description: string;
+  readonly description: string;
 }
