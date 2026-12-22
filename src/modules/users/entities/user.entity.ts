@@ -11,6 +11,12 @@ export class User {
   @Column({ unique: true })
   email: string;
 
+  //✉️: here it makes sense set a default value(''). why? the frontend should not check null or string.
+  //✉️: A default of '' is reasonable when "empty" and "unknown" mean the same thing
+  //✉️: You can add a unique constraint, but only one row can have ''. With DEFAULT '', the second user who doesn't provide a value gets a duplicate error.
+  @Column({ default: '' })
+  image: string;
+
   @Column({ type: 'enum', enum: Role, default: Role.USER })
   role: Role;
 
